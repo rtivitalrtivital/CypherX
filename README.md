@@ -49,3 +49,31 @@
     <img src="https://img.shields.io/badge/Server_Ofline-100000?style=for-the-badge&logo=scan&logoColor=white&labelColor=darkred&color=darkred"/>
   </a>
 </p>
+
+
+## JWT Authentication
+
+CypherX uses short-lived access tokens + rotating refresh tokens.
+
+### Access Token
+```json
+{
+  "sub": "user:42",
+  "iss": "https://CypherX.example.com",
+  "aud": "CypherX-api",
+  "exp": 1705000900,
+  "iat": 1704999900,
+  "scope": "read:items write:items",
+  "tenant": "acme"
+}
+```
+
+| Claim | Description |
+|-------|-------------|
+| `sub` | Subject — `user:{id}` |
+| `scope` | Space-separated permission scopes |
+| `tenant` | Multi-tenant ID (when enabled) |
+| `exp` | Expiry — **15 minutes** from `iat` |
+
+### Refresh Flow
+POST `/api/auth/refresh` with `refreshToken` → new access token + rotated refresh token.
